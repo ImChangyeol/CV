@@ -1,0 +1,41 @@
+/* Shared design tokens and base styles for every page on bigchang.cv */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --gold: #CEB888;
+    --gold-deep: #B8A068;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #1a1a1a;
+    --card: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    --border: #333333;
+    --radius: 16px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+}
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.tag {
+    background: var(--bg-primary); color: var(--gold); padding: 0.25rem 0.75rem; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 500; border: 1px solid var(--border);
+}
+
+footer {
+    background: var(--bg-secondary); color: var(--text-secondary); text-align: center; padding: 2rem;
+    border-top: 1px solid var(--border);
+}
+footer .footer-line { color: var(--gold); font-weight: 600; margin-top: 0.25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}

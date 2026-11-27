@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case study: more visitors for a small cafe | Changyeol Im</title>
+    <meta name="description" content="A four-week data project with a small cafe near Seoul. Average daily orders went from 7.3 to 10.8 over two rounds of marketing.">
+    <link rel="canonical" href="https://bigchang.cv/cafe.html">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://bigchang.cv/cafe.html">
+    <meta property="og:title" content="Case study: more visitors for a small cafe">
+    <meta property="og:description" content="Four weeks, two rounds of marketing, and average daily orders up about 48%.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='%23CEB888'%3EBC%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { line-height: 1.7; }
+        a { color: var(--gold); }
+
+        nav {
+            position: sticky; top: 0; background: rgba(26, 26, 26, 0.96); border-bottom: 1px solid var(--border);
+            z-index: 100; padding: 0.9rem 0;
+        }
+        .nav-container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+        .logo { font-size: 1.3rem; font-weight: 700; color: var(--gold); text-decoration: none; }
+        .back-link { color: var(--text-secondary); text-decoration: none; font-weight: 600; }
+        .back-link:hover { color: var(--gold); }
+
+        main { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+        .kicker { color: var(--gold); font-weight: 600; letter-spacing: 0.3px; font-size: 0.95rem; }
+        h1 { font-size: 2.6rem; line-height: 1.2; font-weight: 800; margin: 0.5rem 0 1rem; }
+        .lead { font-size: 1.2rem; color: var(--text-secondary); }
+
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 2.5rem 0; }
+        .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
+        .stat .num { display: block; font-size: 2rem; font-weight: 800; color: var(--gold); line-height: 1.1; }
+        .stat .label { display: block; color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.4rem; line-height: 1.4; }
+
+        section { margin-top: 3.5rem; }
+        h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; }
+        h2 .step { color: var(--gold); font-weight: 800; margin-right: 0.5rem; }
+        h3 { font-size: 1.15rem; color: var(--gold); margin: 1.75rem 0 0.5rem; }
+        p { color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 1rem; }
+        ul { list-style: none; margin-bottom: 1rem; }
+        li { color: var(--text-secondary); font-size: 1.05rem; padding-left: 1.5rem; position: relative; margin-bottom: 0.55rem; }
+        li::before { content: '▸'; position: absolute; left: 0; color: var(--gold); }
+        strong { color: var(--text-primary); }
+
+        .callout {
+            border: 1px solid var(--gold); background: rgba(206, 184, 136, 0.08); border-radius: 14px; padding: 1.25rem 1.5rem; margin: 1.5rem 0;
+        }
+        .callout p:last-child { margin-bottom: 0; }
+        .badge {
+            display: inline-block; background: var(--gold); color: #000; font-weight: 700; font-size: 0.75rem;
+            letter-spacing: 1px; text-transform: uppercase; border-radius: 20px; padding: 0.1rem 0.65rem; margin-bottom: 0.5rem;
+        }
+
+        figure { margin: 1.5rem 0; }
+        .chart { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
+        .chart svg { width: 100%; height: auto; display: block; }
+        figcaption { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.6rem; }
+
+        .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; margin: 1.25rem 0; }
+        table { width: 100%; border-collapse: collapse; min-width: 520px; }
+        th, td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.98rem; }
+        th { color: var(--gold); font-weight: 700; background: #151515; }
+        td { color: var(--text-secondary); }
+        tr:last-child td { border-bottom: none; }
+        td.num { color: var(--text-primary); font-weight: 600; white-space: nowrap; }
+
+        .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: 1.25rem 0 0.5rem; }
+        .photos button { padding: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #111; cursor: zoom-in; aspect-ratio: 3 / 4; }
+        .photos button:hover { border-color: var(--gold); }
+        .photos img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+        .formula {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #111; border: 1px solid var(--border);
+            border-radius: 10px; padding: 1rem 1.25rem; color: var(--text-primary); overflow-x: auto; margin: 1rem 0; font-size: 0.95rem; line-height: 1.8;
+        }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem 1.5rem; }
+        .panel h3 { margin-top: 0; }
+
+        .tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .tag { padding: 0.25rem 0.8rem; font-size: 0.85rem; }
+
+        .end-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; }
+        .btn {
+            padding: 0.9rem 1.6rem; border-radius: 8px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%); color: #000; }
+        .btn-secondary { border: 2px solid var(--gold); color: var(--gold); background: rgba(206, 184, 136, 0.12); }
+
+        .image-popup { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 300; align-items: center; justify-content: center; padding: 2rem; }
+        .image-popup.active { display: flex; }
+        .image-popup img { max-width: 100%; max-height: 90vh; border-radius: 12px; }
+        .popup-close { position: absolute; top: 1rem; right: 1.5rem; background: none; border: none; color: var(--gold); font-size: 2.5rem; cursor: pointer; line-height: 1; }
+
+
+        @media (max-width: 760px) {
+            main { padding: 2rem 1rem 3rem; }
+            h1 { font-size: 1.9rem; }
+            .lead { font-size: 1.05rem; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .stat .num { font-size: 1.6rem; }
+            .photos { grid-template-columns: repeat(2, 1fr); }
+            .two-col { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav aria-label="Main">
+        <div class="nav-container">
+            <a class="logo" href="index.html">Changyeol Im</a>
+            <a class="back-link" href="index.html#project/cafe">Back to portfolio</a>
+        </div>
+    </nav>
+
+    <main>
+        <header>
+            <p class="kicker">Case study &middot; Programmers (GREPP) K-Digital Training: Data Analytics &middot; June to July 2025</p>
+            <h1>Bringing more visitors to a small cafe with data</h1>
+            <p class="lead">This was the four-week final project of my data analytics bootcamp. My team of five worked with an independently owned cafe near Seoul. We analyzed about seven months of its sales data and ran two rounds of marketing. Then we measured what changed. I presented our final results.</p>
+        </header>
+
+        <div class="stats" role="list">
+            <div class="stat" role="listitem"><span class="num">7.9%</span><span class="label">of customers had come back before we started</span></div>
+            <div class="stat" role="listitem"><span class="num">+48%</span><span class="label">average daily orders over four weeks (7.3 to 10.8)</span></div>
+            <div class="stat" role="listitem"><span class="num">+66%</span><span class="label">daily traffic to the cafe's online map listing</span></div>
+            <div class="stat" role="listitem"><span class="num">32 to 41</span><span class="label">returning customers, two weeks before vs. during marketing</span></div>
+        </div>
+
+        <section aria-labelledby="s-context">
+            <h2 id="s-context"><span class="step">01</span>The goal</h2>
+            <p>For the final project, each team worked with a real business and had to show a measurable result. We partnered with a small cafe whose owner shared sales data and let us try changes in the store and online. Our goal was to bring in more visitors. We tracked progress through orders and through new and returning customers. We also tracked traffic to the online listing.</p>
+            <p>The project ran from June 12 to July 11, 2025. We spent the first week planning and collecting data and the second week analyzing it. The last two weeks were two rounds of marketing, each followed by analysis.</p>
+            <figure><div class="chart"><svg viewBox="0 0 640 232" role="img" aria-labelledby="tlt tld"><title id="tlt">Project timeline</title><desc id="tld">Data collection June 17 to 20, cleaning and analysis June 18 to 26, marketing round 1 June 26 to July 1, review and adjust July 1 to 3, marketing round 2 July 3 to 8, final analysis July 8 to 11.</desc>
+<g font-family="inherit" font-size="12" fill="#94a3b8" text-anchor="middle">
+<text x="190" y="18">Jun 17</text>
+<text x="244" y="18">20</text>
+<text x="351" y="18">26</text>
+<text x="441" y="18">Jul 1</text>
+<text x="477" y="18">3</text>
+<text x="566" y="18">8</text>
+<text x="620" y="18">11</text>
+</g>
+<line x1="190" y1="28" x2="190" y2="226" stroke="#2a2a2a" stroke-dasharray="3 3"/>
+<line x1="244" y1="28" x2="244" y2="226" stroke="#2a2a2a" stroke-dasharray="3 3"/>
+<line x1="351" y1="28" x2="351" y2="226" stroke="#2a2a2a" stroke-dasharray="3 3"/>
+<line x1="441" y1="28" x2="441" y2="226" stroke="#2a2a2a" stroke-dasharray="3 3"/>
+<line x1="477" y1="28" x2="477" y2="226" stroke="#2a2a2a" stroke-dasharray="3 3"/>
+<line x1="566" y1="28" x2="566" y2="226" stroke="#2a2a2a" stroke-dasharray="3 3"/>
+<line x1="620" y1="28" x2="620" y2="226" stroke="#2a2a2a" stroke-dasharray="3 3"/>
+<text x="0" y="53" font-family="inherit" font-size="13" fill="#cbd5e1">Data collection</text>
+<rect x="191" y="38" width="52" height="20" rx="5" fill="#5a5142"/>
+<text x="0" y="83" font-family="inherit" font-size="13" fill="#cbd5e1">Cleaning and analysis</text>
+<rect x="209" y="68" width="141" height="20" rx="5" fill="#5a5142"/>
+<text x="0" y="113" font-family="inherit" font-size="13" fill="#cbd5e1">Marketing round 1</text>
+<rect x="352" y="98" width="88" height="20" rx="5" fill="#CEB888"/>
+<text x="0" y="143" font-family="inherit" font-size="13" fill="#cbd5e1">Review and adjust</text>
+<rect x="442" y="128" width="34" height="20" rx="5" fill="#5a5142"/>
+<text x="0" y="173" font-family="inherit" font-size="13" fill="#cbd5e1">Marketing round 2</text>
+<rect x="478" y="158" width="88" height="20" rx="5" fill="#CEB888"/>
+<text x="0" y="203" font-family="inherit" font-size="13" fill="#cbd5e1">Final analysis</text>
+<rect x="567" y="188" width="52" height="20" rx="5" fill="#B8A068"/>
+</svg></div><figcaption>Project timeline, June 17 to July 11, 2025.</figcaption></figure>
+            <!-- TEAM_PHOTOS: field photos go here once available -->
+        </section>
+
+        <section aria-labelledby="s-data">
+            <h2 id="s-data"><span class="step">02</span>The data</h2>
+            <p>The cafe's checkout system stored its sales data in 235 tables. We used the 9 tables that covered payments, order details, products, and loyalty points. The data ran from December 2024 to July 2025. We encrypted the personal fields before analysis. We also collected 200 online reviews by hand. These were the top 50 for this cafe and for each of three nearby competitors. We coded each review on 18 attributes such as visit time and purpose.</p>
+            <p>We queried the tables with SQL in DBeaver. We cleaned and analyzed the data in Python on Google Colab.</p>
+        </section>
+
+        <section aria-labelledby="s-found">
+            <h2 id="s-found"><span class="step">03</span>What the data showed</h2>
+            <p>Very few people came back. Only 74 of 938 customers had visited twice or more, a 7.9% return rate.</p>
+            <p>Sales peaked on weekend afternoons between 1 and 3 p.m., and most customers were in their 40s to 60s. Reviews praised the terrace and rooftop in the evening more than the competitors' reviews did, yet evening sales were low.</p>
+            <figure><div class="chart"><svg viewBox="0 0 640 270" role="img" aria-labelledby="hrt hrd"><title id="hrt">Number of sales by hour of day</title><desc id="hrd">11:00 116 sales, 12:00 756 sales, 13:00 951 sales, 14:00 877 sales, 15:00 422 sales, 16:00 306 sales, 17:00 247 sales, 18:00 375 sales, 19:00 149 sales, 20:00 22 sales.</desc>
+<g font-family="inherit" font-size="12" fill="#94a3b8">
+<line x1="60" y1="230" x2="620" y2="230" stroke="#444"/><text x="54" y="234" text-anchor="end">0</text>
+<line x1="60" y1="182" x2="620" y2="182" stroke="#2a2a2a"/><text x="54" y="186" text-anchor="end">250</text>
+<line x1="60" y1="135" x2="620" y2="135" stroke="#2a2a2a"/><text x="54" y="139" text-anchor="end">500</text>
+<line x1="60" y1="88" x2="620" y2="88" stroke="#2a2a2a"/><text x="54" y="92" text-anchor="end">750</text>
+<line x1="60" y1="40" x2="620" y2="40" stroke="#2a2a2a"/><text x="54" y="44" text-anchor="end">1000</text>
+</g>
+<rect x="70" y="208" width="40" height="22" rx="5" fill="#5a5142"/>
+<text x="90.0" y="202" text-anchor="middle" font-family="inherit" font-size="12" font-weight="700" fill="#f8fafc">116</text>
+<text x="90.0" y="250" text-anchor="middle" font-family="inherit" font-size="12" fill="#cbd5e1">11 am</text>
+<rect x="122" y="86" width="40" height="144" rx="5" fill="#CEB888"/>
+<text x="142.0" y="80" text-anchor="middle" font-family="inherit" font-size="12" font-weight="700" fill="#CEB888">756</text>
+<text x="142.0" y="250" text-anchor="middle" font-family="inherit" font-size="12" fill="#cbd5e1">12 pm</text>
+<rect x="174" y="49" width="40" height="181" rx="5" fill="#CEB888"/>
+<text x="194.0" y="43" text-anchor="middle" font-family="inherit" font-size="12" font-weight="700" fill="#CEB888">951</text>
+<text x="194.0" y="250" text-anchor="middle" font-family="inherit" font-size="12" fill="#cbd5e1">1 pm</text>
+<rect x="226" y="63" width="40" height="167" rx="5" fill="#CEB888"/>
+<text x="246.0" y="57" text-anchor="middle" font-family="inherit" font-size="12" font-weight="700" fill="#CEB888">877</text>
+<text x="246.0" y="250" text-anchor="middle" font-family="inherit" font-size="12" fill="#cbd5e1">2 pm</text>
+<rect x="278" y="150" width="40" height="80" rx="5" fill="#5a5142"/>
+<text x="298.0" y="144" text-anchor="middle" font-family="inherit" font-size="12" font-weight="700" fill="#f8fafc">422</text>
+<text x="298.0" y="250" text-anchor="middle" font-family="inherit" font-size="12" fill="#cbd5e1">3 pm</text>
+<rect x="330" y="172" width="40" height="58" rx="5" fill="#5a5142"/>
+<text x="350.0" y="166" text-anchor="middle" font-family="inherit" font-size="12" font-weight="700" fill="#f8fafc">306</text>
+<text x="350.0" y="250" text-anchor="middle" font-family="inherit" font-size="12" fill="#cbd5e1">4 pm</text>
+<rect x="382" y="183" width="40" height="47" rx="5" fill="#5a5142"/>
+<text x="402.0" y="177" text-anchor="middle" font-family="inherit" font-size="12" font-weight="700" fill="#f8fafc">247</text>
+<text x="402.0" y="250" text-anchor="middle" font-family="inherit" font-size="12" fill="#cbd5e1">5 pm</text>
+<rect x="434" y="159" width="40" height="71" rx="5" fill="#5a5142"/>
+<text x="454.0" y="153" text-anchor="middle" font-family="inherit" font-size="12" font-weight="700" fill="#f8fafc">375</text>
+<text x="454.0" y="250" text-anchor="middle" font-family="inherit" font-size="12" fill="#cbd5e1">6 pm</text>
+<rect x="486" y="202" width="40" height="28" rx="5" fill="#5a5142"/>
+<text x="506.0" y="196" text-anchor="middle" font-family="inherit" font-size="12" font-weight="700" fill="#f8fafc">149</text>
+<text x="506.0" y="250" text-anchor="middle" font-family="inherit" font-size="12" fill="#cbd5e1">7 pm</text>
+<rect x="538" y="226" width="40" height="4" rx="5" fill="#5a5142"/>
+<text x="558.0" y="220" text-anchor="middle" font-family="inherit" font-size="12" font-weight="700" fill="#f8fafc">22</text>
+<text x="558.0" y="250" text-anchor="middle" font-family="inherit" font-size="12" fill="#cbd5e1">8 pm</text>
+</svg></div><figcaption>Number of sales by hour of day, from the cafe's sales data. Sales were highest between noon and 3 p.m.</figcaption></figure>
+            <p>The online listing was weak. The cafe had far fewer reviews and saves than nearby cafes, and its main photo showed a menu item it no longer sold. Staff also rarely offered loyalty points. As a result, most customers had never joined the program.</p>
+        </section>
+
+        <section aria-labelledby="s-r1">
+            <h2 id="s-r1"><span class="step">04</span>Round 1 (June 26 to July 1)</h2>
+            <p>We agreed on each change with the owner first and started with the ones that were quick to try:</p>
+            <ul>
+                <li>We updated the online map listing with new main photos of the view, the rooftop, and signature items. We also rewrote the description to mention that pets are welcome and added event banners.</li>
+                <li>We launched a cup of Korean shaved ice as a summer menu item. It replaced a popular dessert the cafe had stopped selling.</li>
+                <li>Staff started offering loyalty points at checkout instead of waiting for customers to ask.</li>
+                <li>We started a review event with a prize drawing. When people search the map app by area instead of by store name, the results we saw leaned heavily on review counts. This cafe had far fewer reviews than its neighbors. More reviews meant a better chance of showing up.</li>
+            </ul>
+            <p>We also proposed renting out the rooftop on weekday evenings. The idea was well received. It needed more staff time and preparation, so it stayed a proposal.</p>
+            <div class="photos">
+                <button type="button" data-full="https://www.dropbox.com/scl/fi/a4vmy2xoke51lbucj8mgy/cafe-shaved-ice.jpg?rlkey=tvs9ge5lzfq345ag8c3e9k1ji&amp;st=ch870bcy&amp;raw=1" aria-label="Enlarge photo: the summer shaved ice drink"><img src="https://www.dropbox.com/scl/fi/a4vmy2xoke51lbucj8mgy/cafe-shaved-ice.jpg?rlkey=tvs9ge5lzfq345ag8c3e9k1ji&amp;st=ch870bcy&amp;raw=1" alt="The new summer menu item, a cup of Korean shaved ice with red beans"></button>
+                <button type="button" data-full="https://www.dropbox.com/scl/fi/trph3jd21fj58mclu6v23/cafe-menu-poster.jpg?rlkey=pf3en9f0kz39uclddwoqd7hrv&amp;st=uzyquat6&amp;raw=1" aria-label="Enlarge photo: menu poster"><img src="https://www.dropbox.com/scl/fi/trph3jd21fj58mclu6v23/cafe-menu-poster.jpg?rlkey=pf3en9f0kz39uclddwoqd7hrv&amp;st=uzyquat6&amp;raw=1" alt="In-store poster for the new red bean shaved ice drink"></button>
+                <button type="button" data-full="https://www.dropbox.com/scl/fi/vj6wktx7z4qkqa6y958n9/cafe-pet-poster.jpg?rlkey=eqce5ry0b4iwl4q7ug5yy3un8&amp;st=6yrt2av5&amp;raw=1" aria-label="Enlarge photo: pet-friendly poster"><img src="https://www.dropbox.com/scl/fi/vj6wktx7z4qkqa6y958n9/cafe-pet-poster.jpg?rlkey=eqce5ry0b4iwl4q7ug5yy3un8&amp;st=6yrt2av5&amp;raw=1" alt="Poster saying dogs are welcome in the cafe"></button>
+                <button type="button" data-full="https://www.dropbox.com/scl/fi/povjsr0vuk4tkl4vbtfpz/cafe-review-event.jpg?rlkey=jhtmu03jgt95zxg8iwjhyggen&amp;st=h4iofv2t&amp;raw=1" aria-label="Enlarge photo: review event poster"><img src="https://www.dropbox.com/scl/fi/povjsr0vuk4tkl4vbtfpz/cafe-review-event.jpg?rlkey=jhtmu03jgt95zxg8iwjhyggen&amp;st=h4iofv2t&amp;raw=1" alt="Review event poster in Korean offering a free drink for a review"></button>
+            </div>
+            <p style="font-size:0.9rem;color:var(--text-muted)">Materials used in the store during the project. The store name and contact details are removed.</p>
+
+            <h3>What happened</h3>
+            <p>Weekends picked up. Saturday orders rose about 70% over a typical Saturday, and new weekend customers rose 47% compared with the three weeks before. Daily traffic to the listing went up 66%. However, weekday orders dropped and nobody entered the review event. We thought the poster was easy to miss and entering took too many steps. A prize drawing also wasn't much of a reason to bother.</p>
+        </section>
+
+        <section aria-labelledby="s-r2">
+            <h2 id="s-r2"><span class="step">05</span>Round 2 (July 2 to July 8)</h2>
+
+            <h3>Keyword research for the online listing</h3>
+            <p>In round 1 we picked the listing's keywords by intuition. The listing allows only five custom keywords. The cafe's address already covers the obvious local ones, so some of our first picks just repeated the address. For round 2 we rebuilt the list from data. We pulled search volume for about 40 candidate keywords with a keyword research tool, then read each competitor listing's keyword list to see which ones nearby cafes already used. A good candidate had to have plenty of searches and no nearby cafe showing up for it.</p>
+            <p>"Shaved ice" fit both. No nearby cafe appeared for it, and the cafe had just started selling it. "Pet-friendly cafe" matched something the cafe actually offered.</p>
+
+            <div class="table-wrap">
+                <table>
+                    <caption class="sr-only" style="position:absolute;left:-9999px">Keywords chosen for round 2</caption>
+                    <thead><tr><th>Keyword (translated)</th><th>Search volume</th><th>Why we picked it</th></tr></thead>
+                    <tbody>
+                        <tr><td>Brunch cafe</td><td class="num">111,440</td><td>Very high demand, and no nearby cafe showed up for it</td></tr>
+                        <tr><td>Shaved ice</td><td class="num">90,830</td><td>Matches the new summer item; no nearby cafe showed up</td></tr>
+                        <tr><td>Pet-friendly cafe</td><td class="num">52,720</td><td>Something the cafe offers; no nearby cafe showed up</td></tr>
+                        <tr><td>Nearby landmark (hotel)</td><td class="num">29,560</td><td>A nearby restaurant used it, but no cafe did</td></tr>
+                        <tr><td>Nearby landmark (mountain)</td><td class="num">26,500</td><td>Local area keyword with steady search volume</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size:0.9rem;color:var(--text-muted)">These are the five keywords our final report lists as selected, with search volume from the keyword tool at the time. Landmark names are hidden to keep the cafe anonymous.</p>
+
+            <h3>Fixing the review event</h3>
+            <p>We kept the review event but fixed the three problems from round 1. The new poster had one clear line, and every table got a QR code. The reward became a small dessert handed over right away instead of a drawing. Reviews went from 0 to 4 in the second week.</p>
+            <p>Staff kept offering loyalty points so the change would have time to show up in the data.</p>
+        </section>
+
+        <section aria-labelledby="s-results">
+            <h2 id="s-results"><span class="step">06</span>Results</h2>
+            <p>Average daily orders went up every week, from 7.3 two weeks before marketing to 10.8 in the second round.</p>
+
+            <figure>
+                <div class="chart">
+                    <svg viewBox="0 50 640 240" role="img" aria-labelledby="c1t c1d">
+                        <title id="c1t">Average daily orders by week</title>
+                        <desc id="c1d">Two weeks before: 7.33. One week before: 8.17. Round 1 week: 8.60. Round 2 week: 10.83.</desc>
+                        <g font-family="inherit" font-size="13" fill="#94a3b8">
+                            <line x1="60" y1="250" x2="620" y2="250" stroke="#444"/>
+                            <line x1="60" y1="190" x2="620" y2="190" stroke="#2a2a2a"/>
+                            <line x1="60" y1="130" x2="620" y2="130" stroke="#2a2a2a"/>
+                            <line x1="60" y1="70" x2="620" y2="70" stroke="#2a2a2a"/>
+                            <text x="50" y="254" text-anchor="end">0</text>
+                            <text x="50" y="194" text-anchor="end">4</text>
+                            <text x="50" y="134" text-anchor="end">8</text>
+                            <text x="50" y="74" text-anchor="end">12</text>
+                        </g>
+                        <g>
+                            <rect x="95" y="140" width="90" height="110" rx="6" fill="#5a5142"/>
+                            <rect x="230" y="127.5" width="90" height="122.5" rx="6" fill="#5a5142"/>
+                            <rect x="365" y="121" width="90" height="129" rx="6" fill="#B8A068"/>
+                            <rect x="500" y="87.5" width="90" height="162.5" rx="6" fill="#CEB888"/>
+                        </g>
+                        <g font-family="inherit" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">
+                            <text x="140" y="130">7.33</text>
+                            <text x="275" y="117">8.17</text>
+                            <text x="410" y="111">8.60</text>
+                            <text x="545" y="77" fill="#CEB888">10.83</text>
+                        </g>
+                        <g font-family="inherit" font-size="13" fill="#cbd5e1" text-anchor="middle">
+                            <text x="140" y="272">2 weeks before</text>
+                            <text x="275" y="272">1 week before</text>
+                            <text x="410" y="272">Round 1</text>
+                            <text x="545" y="272">Round 2</text>
+                        </g>
+                    </svg>
+                </div>
+                <figcaption>Average daily orders per week, from two weeks before marketing to the second round. Overall, about 48% higher.</figcaption>
+            </figure>
+
+            <figure>
+                <div class="chart">
+                    <svg viewBox="0 0 640 220" role="img" aria-labelledby="c2t c2d">
+                        <title id="c2t">Average daily visits to the online map listing</title>
+                        <desc id="c2d">Week before marketing: 46.5. Round 1: 77.3, up 66 percent. Round 2: 75.5, up 62 percent.</desc>
+                        <g font-family="inherit" font-size="13" fill="#cbd5e1">
+                            <text x="0" y="45">Before</text>
+                            <text x="0" y="110">Round 1</text>
+                            <text x="0" y="175">Round 2</text>
+                        </g>
+                        <rect x="90" y="25" width="241" height="32" rx="6" fill="#5a5142"/>
+                        <rect x="90" y="90" width="400" height="32" rx="6" fill="#CEB888"/>
+                        <rect x="90" y="155" width="391" height="32" rx="6" fill="#B8A068"/>
+                        <g font-family="inherit" font-size="15" font-weight="700" fill="#f8fafc">
+                            <text x="341" y="46">46.5</text>
+                            <text x="500" y="111" fill="#CEB888">77.3 (+66%)</text>
+                            <text x="491" y="176">75.5 (+62%)</text>
+                        </g>
+                    </svg>
+                </div>
+                <figcaption>Average daily visits to the cafe's online map listing, compared with the week before marketing.</figcaption>
+            </figure>
+
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Measure</th><th>Change</th><th>Compared with</th></tr></thead>
+                    <tbody>
+                        <tr><td>Returning customers</td><td class="num">32 to 41</td><td>Two weeks before vs. during marketing</td></tr>
+                        <tr><td>Return rate of new customers</td><td class="num">10% to 15%</td><td>Before vs. during marketing</td></tr>
+                        <tr><td>Weekday new customers</td><td class="num">+49%</td><td>Round 2 vs. the month before</td></tr>
+                        <tr><td>Weekend new customers</td><td class="num">+47%</td><td>Round 1 vs. the three weeks before</td></tr>
+                        <tr><td>Listing conversion rate (in-store survey)</td><td class="num">20.8% to 29.2%</td><td>Round 1 (5 of 24) vs. round 2 (14 of 48)</td></tr>
+                        <tr><td>Sales</td><td class="num">+8.4%</td><td>Marketing period vs. the period before, even with 2 days closed</td></tr>
+                        <tr><td>Shaved ice sold</td><td class="num">14 cups</td><td>Third best seller in the second round</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Some numbers didn't move. The total count of new customers stayed about flat (66 before and 64 during). The warm signature drink we promoted also didn't fit summer demand. We put both in the final report.</p>
+        </section>
+
+        <section aria-labelledby="s-limits">
+            <h2 id="s-limits"><span class="step">07</span>Limits and what I'd change</h2>
+            <div class="two-col">
+                <div class="panel">
+                    <h3>Limits</h3>
+                    <ul>
+                        <li>Two weeks of marketing and small numbers make these early signals, and they don't prove cause.</li>
+                        <li>We changed several things at once, so we can't say which change drove which result.</li>
+                        <li>Customers were identified only by card number, and some loyalty records were missing.</li>
+                        <li>Sales data started in December 2024, so there was no last summer to compare against.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h3>Next time</h3>
+                    <ul>
+                        <li>Test one change at a time or split weekdays and weekends so each effect can be measured.</li>
+                        <li>Agree on the metrics and how to track them before launching anything.</li>
+                        <li>Get a full year of sales data to account for the season.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="s-role">
+            <h2 id="s-role"><span class="step">08</span>My role</h2>
+            <p>We didn't split the project into separate parts. All five of us worked on every stage together. We analyzed the data and researched keywords. We also ran both rounds of marketing and wrote the final report. I also presented our final results.</p>
+            <div class="tools" aria-label="Tools used">
+                <span class="tag">SQL</span><span class="tag">DBeaver</span><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">matplotlib</span><span class="tag">Google Colab</span><span class="tag">Keyword research</span>
+            </div>
+        </section>
+
+        <div class="end-cta">
+            <a class="btn btn-primary" href="index.html#projects">See more projects</a>
+            <a class="btn btn-secondary" href="https://prezi.com/view/8GxwwJBxoEnY3PotYULB/?referral_token=dUz-ZslnB3FN" target="_blank" rel="noopener">See the final presentation (Prezi)</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 BIGCHANG</p>
+        <p class="footer-line">Open to full-time data roles starting May 2027.</p>
+    </footer>
+
+    <div class="image-popup" id="popup" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+        <button type="button" class="popup-close" id="popupClose" aria-label="Close photo">&times;</button>
+        <img id="popupImg" alt="">
+    </div>
+
+    <script>
+    (function () {
+        const popup = document.getElementById("popup");
+        const img = document.getElementById("popupImg");
+        let back = null;
+        document.querySelectorAll(".photos button").forEach(btn => {
+            btn.addEventListener("click", () => {
+                back = btn;
+                img.src = btn.dataset.full;
+                img.alt = btn.querySelector("img").alt;
+                popup.classList.add("active");
+                document.getElementById("popupClose").focus();
+            });
+            btn.querySelector("img").addEventListener("error", () => btn.remove());
+        });
+        function close() { popup.classList.remove("active"); if (back) back.focus(); }
+        document.getElementById("popupClose").addEventListener("click", close);
+        popup.addEventListener("click", e => { if (e.target === popup) close(); });
+        document.addEventListener("keydown", e => { if (e.key === "Escape" && popup.classList.contains("active")) close(); });
+    })();
+    </script>
+</body>
+</html>
